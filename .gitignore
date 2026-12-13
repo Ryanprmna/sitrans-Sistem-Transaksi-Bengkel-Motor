@@ -1,0 +1,36 @@
+# Kredensial & konfigurasi lokal
+config.properties
+.env
+.env.*
+
+# Build Maven, Java & JasperReports
+target/
+*.class
+*.jar
+*.war
+*.ear
+*.jasper
+*.log
+hs_err_pid*
+replay_pid*
+
+# NetBeans, IDE & Editor
+nbproject/private/
+nbbuild/
+dist/
+nbdist/
+.nb-gradle/
+nbactions.xml
+nb-configuration.xml
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+.vscode/
+
+# File hasil ekspor lokal & OS
+*.pdf
+.DS_Store
+Thumbs.db
+Desktop.ini

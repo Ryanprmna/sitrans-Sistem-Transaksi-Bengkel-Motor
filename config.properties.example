@@ -1,0 +1,5 @@
+# Salin berkas ini menjadi "config.properties" lalu isi sesuai konfigurasi database lokal Anda.
+# Jangan meng-commit berkas "config.properties" ke repository.
+db.url=jdbc:mysql://localhost:3306/db_sitrans?useSSL=false&serverTimezone=Asia/Jakarta
+db.user=USERNAME_DB_ANDA
+db.password=PASSWORD_DB_ANDA
