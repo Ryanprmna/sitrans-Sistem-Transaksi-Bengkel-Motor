@@ -252,21 +252,21 @@
                 <reportElement x="0" y="10" width="515" height="34" backcolor="#FBF9F4" forecolor="#1E1C19"/>
             </rectangle>
             <textField isBlankWhenNull="true">
-                <reportElement x="12" y="10" width="240" height="34" forecolor="#625C51"/>
+                <reportElement x="12" y="10" width="195" height="34" forecolor="#625C51"/>
                 <textElement verticalAlignment="Middle">
                     <font fontName="SansSerif" size="9"/>
                 </textElement>
                 <textFieldExpression><![CDATA["Jumlah item tercatat: " + ($P{JUMLAH_ITEM} == null ? "0" : $P{JUMLAH_ITEM})]]></textFieldExpression>
             </textField>
             <staticText>
-                <reportElement x="260" y="10" width="120" height="34" forecolor="#1E1C19"/>
+                <reportElement x="212" y="10" width="168" height="34" forecolor="#1E1C19"/>
                 <textElement textAlignment="Right" verticalAlignment="Middle">
                     <font fontName="SansSerif" size="11" isBold="true"/>
                 </textElement>
                 <text><![CDATA[TOTAL PEMBAYARAN :]]></text>
             </staticText>
             <textField isBlankWhenNull="true">
-                <reportElement x="385" y="10" width="120" height="34" forecolor="#1E1C19"/>
+                <reportElement x="384" y="10" width="120" height="34" forecolor="#1E1C19"/>
                 <textElement textAlignment="Right" verticalAlignment="Middle">
                     <font fontName="SansSerif" size="13" isBold="true"/>
                 </textElement>

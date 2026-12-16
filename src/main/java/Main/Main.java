@@ -10,12 +10,11 @@ import view.loginForm;
 
 public class Main {
 
-    public static void terapkanTema() {
+    public static void tema() {
         try {
             UIManager.setLookAndFeel(UIManager.getCrossPlatformLookAndFeelClassName());
         } catch (ClassNotFoundException | InstantiationException | IllegalAccessException
                 | UnsupportedLookAndFeelException ignored) {
-            // Gunakan LAF aktif bila gagal mengganti LAF
         }
 
         Color utama = new Color(30, 28, 25);
@@ -53,7 +52,7 @@ public class Main {
     }
 
     public static void main(String[] args) {
-        terapkanTema();
+        tema();
         java.awt.EventQueue.invokeLater(() -> new loginForm().setVisible(true));
     }
 }

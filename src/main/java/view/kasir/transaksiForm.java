@@ -52,7 +52,7 @@ import model.sparepart;
 public class transaksiForm extends javax.swing.JFrame {
 
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(transaksiForm.class.getName());
-    private static final String PLACEHOLDER_CARI_ITEM = "Cari sparepart atau layanan... (Ctrl+F)";
+    private static final String PLACEHOLDER_CARI_ITEM = "Cari sparepart atau layanan...";
     private static final String PLACEHOLDER_PLAT = "Cari plat nomor (cth: E 1234 YAF)...";
     private static final String TAB_SEMUA = "SEMUA";
     private static final String TAB_LAYANAN = "LAYANAN";
@@ -655,7 +655,7 @@ public class transaksiForm extends javax.swing.JFrame {
         }
 
         lblInfoKatalog.setText("Menampilkan " + daftarKatalogTampil.size()
-                + " item · klik baris atau tekan Enter untuk menambah");
+                + " item · klik baris untuk menambah");
     }
 
     private void tambahKePesanan(KatalogItem item) {

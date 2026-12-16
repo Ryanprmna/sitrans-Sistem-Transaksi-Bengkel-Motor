@@ -29,28 +29,28 @@
     <title>
         <band height="146" splitType="Stretch">
             <staticText>
-                <reportElement x="0" y="0" width="300" height="24" forecolor="#1E1C19"/>
+                <reportElement x="0" y="0" width="230" height="24" forecolor="#1E1C19"/>
                 <textElement verticalAlignment="Middle">
                     <font fontName="SansSerif" size="18" isBold="true"/>
                 </textElement>
                 <text><![CDATA[SITRANS]]></text>
             </staticText>
             <staticText>
-                <reportElement x="0" y="24" width="300" height="16" forecolor="#625C51"/>
+                <reportElement x="0" y="24" width="230" height="16" forecolor="#625C51"/>
                 <textElement verticalAlignment="Middle">
                     <font fontName="SansSerif" size="9"/>
                 </textElement>
                 <text><![CDATA[Sistem Informasi Transaksi Bengkel Motor]]></text>
             </staticText>
             <staticText>
-                <reportElement x="300" y="2" width="215" height="22" forecolor="#1E1C19"/>
+                <reportElement x="235" y="2" width="280" height="22" forecolor="#1E1C19"/>
                 <textElement textAlignment="Right" verticalAlignment="Middle">
                     <font fontName="SansSerif" size="13" isBold="true"/>
                 </textElement>
                 <text><![CDATA[LAPORAN RIWAYAT STOK MASUK]]></text>
             </staticText>
             <staticText>
-                <reportElement x="300" y="24" width="215" height="16" forecolor="#625C51"/>
+                <reportElement x="235" y="24" width="280" height="16" forecolor="#625C51"/>
                 <textElement textAlignment="Right" verticalAlignment="Middle">
                     <font fontName="SansSerif" size="9"/>
                 </textElement>

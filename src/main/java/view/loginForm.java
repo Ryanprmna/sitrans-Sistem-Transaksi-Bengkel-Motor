@@ -203,7 +203,7 @@ public class loginForm extends javax.swing.JFrame {
     }//GEN-LAST:event_btnLoginActionPerformed
 
         public static void main(String args[]) {
-                Main.Main.terapkanTema();
+                Main.Main.tema();
                 java.awt.EventQueue.invokeLater(() -> new loginForm().setVisible(true));
         }
 

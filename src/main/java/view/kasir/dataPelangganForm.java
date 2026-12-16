@@ -24,7 +24,7 @@ public class dataPelangganForm extends javax.swing.JFrame {
 
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(dataPelangganForm.class.getName());
 
-    private static final String PH_CARI = "Cari plat nomor, mis. E 1234 YAF  (Ctrl+F)";
+    private static final String PH_CARI = "Cari plat nomor, mis. E 1234 YAF";
     private static final String PH_PLAT = "cth: E 1234 YAF";
     private static final String PH_MEREK = "cth: Honda";
     private static final String PH_TIPE = "cth: Beat";
