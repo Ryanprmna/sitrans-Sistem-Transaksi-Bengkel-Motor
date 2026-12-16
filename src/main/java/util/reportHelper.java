@@ -1,6 +1,9 @@
 package util;
 
+import java.awt.BorderLayout;
+import java.awt.Dialog;
 import java.awt.Window;
+import java.awt.event.KeyEvent;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
@@ -12,8 +15,11 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
+import javax.swing.JComponent;
+import javax.swing.JDialog;
 import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
+import javax.swing.KeyStroke;
 import javax.swing.filechooser.FileNameExtensionFilter;
 import javax.tools.Diagnostic;
 import javax.tools.DiagnosticCollector;
@@ -35,7 +41,7 @@ import net.sf.jasperreports.engine.SimpleJasperReportsContext;
 import net.sf.jasperreports.engine.data.JRMapCollectionDataSource;
 import net.sf.jasperreports.engine.design.JRAbstractMultiClassCompiler;
 import net.sf.jasperreports.engine.design.JRCompiler;
-import net.sf.jasperreports.view.JasperViewer;
+import net.sf.jasperreports.swing.JRViewer;
 
 public final class reportHelper {
 
@@ -191,12 +197,19 @@ public final class reportHelper {
     public static void tampilkanPreview(Window owner, String namaFile, Map<String, Object> params,
             List<Map<String, ?>> rows, String judulWindow) throws JRException {
         JasperPrint jp = isiLaporan(namaFile, params, rows);
-        JasperViewer viewer = new JasperViewer(jp, false);
-        if (judulWindow != null && !judulWindow.isBlank()) {
-            viewer.setTitle(judulWindow);
-        }
-        viewer.setLocationRelativeTo(owner);
-        viewer.setVisible(true);
+        String judul = (judulWindow != null && !judulWindow.isBlank()) ? judulWindow : "Preview Laporan - SITRANS";
+        JDialog previewDialog = new JDialog(owner, judul, Dialog.ModalityType.APPLICATION_MODAL);
+        previewDialog.setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
+        previewDialog.getContentPane().setLayout(new BorderLayout());
+        previewDialog.getContentPane().add(new JRViewer(jp), BorderLayout.CENTER);
+        previewDialog.getRootPane().registerKeyboardAction(
+                ev -> previewDialog.dispose(),
+                KeyStroke.getKeyStroke(KeyEvent.VK_ESCAPE, 0),
+                JComponent.WHEN_IN_FOCUSED_WINDOW);
+        previewDialog.setSize(960, 720);
+        previewDialog.setResizable(true);
+        previewDialog.setLocationRelativeTo(owner);
+        previewDialog.setVisible(true);
     }
 
     public static File eksporPdfKeFile(String namaFile, Map<String, Object> params, List<Map<String, ?>> rows,

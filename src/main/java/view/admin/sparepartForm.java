@@ -40,7 +40,7 @@ public class sparepartForm extends javax.swing.JFrame {
 
     private static final java.util.logging.Logger logger = java.util.logging.Logger
             .getLogger(sparepartForm.class.getName());
-    private static final String PH_CARI = "Cari nama atau kode... (Ctrl+F)";
+    private static final String PH_CARI = "Cari nama atau kode...";
     private static final String PH_KODE = "Kode otomatis";
     private static final String PH_NAMA = "Contoh: Kampas Rem Depan";
     private static final String PH_SATUAN = "Contoh: pcs";
@@ -50,6 +50,7 @@ public class sparepartForm extends javax.swing.JFrame {
     private static final String SEMUA_KATEGORI = "Semua kategori";
     private static final String PILIH_KATEGORI = "Pilih kategori";
     private static final String SEMUA_STATUS = "Semua status";
+    private static final BigDecimal HARGA_MAKSIMAL = new BigDecimal("99999999");
     private static final Color COLOR_PLACEHOLDER = new Color(148, 163, 184);
     private static final Color COLOR_TEXT = new Color(15, 23, 42);
 
@@ -272,6 +273,12 @@ public class sparepartForm extends javax.swing.JFrame {
                 hargaJual = parseHarga(getFieldValue(fHarga, PH_HARGA));
                 if (hargaJual.compareTo(BigDecimal.ZERO) <= 0) {
                     throw new NumberFormatException("Harga harus lebih dari 0");
+                }
+                if (hargaJual.compareTo(HARGA_MAKSIMAL) > 0) {
+                    JOptionPane.showMessageDialog(dialog, "Harga jual maksimal Rp 99.999.999 (8 digit).",
+                            "Validasi", JOptionPane.WARNING_MESSAGE);
+                    fHarga.requestFocusInWindow();
+                    return;
                 }
             } catch (NumberFormatException ex) {
                 JOptionPane.showMessageDialog(dialog, "Harga jual harus berupa angka lebih dari 0.",
@@ -542,7 +549,7 @@ public class sparepartForm extends javax.swing.JFrame {
         }
 
         txtHargaJual.setForeground(COLOR_TEXT);
-        txtHargaJual.setText(String.valueOf(baris[4]));
+        txtHargaJual.setText(util.formatHelper.angka((BigDecimal) baris[4]));
 
         txtStokSaatIni.setForeground(COLOR_TEXT);
         txtStokSaatIni.setText(String.valueOf(baris[5]));
@@ -586,9 +593,10 @@ public class sparepartForm extends javax.swing.JFrame {
 
     private BigDecimal parseHarga(String raw) {
         String bersih = raw.replaceAll("(?i)rp", "")
+                .replaceAll("\\s+", "")
+                .replaceFirst("[.,]0{1,2}$", "")
                 .replace(".", "")
-                .replace(",", "")
-                .replaceAll("\\s+", "");
+                .replace(",", "");
         if (bersih.isEmpty() || !bersih.matches("\\d+")) {
             throw new NumberFormatException("Format harga tidak valid");
         }
@@ -652,6 +660,13 @@ public class sparepartForm extends javax.swing.JFrame {
             hargaJual = parseHarga(hargaRaw);
             if (hargaJual.compareTo(BigDecimal.ZERO) <= 0) {
                 throw new NumberFormatException("Harga harus lebih dari 0");
+            }
+            if (hargaJual.compareTo(HARGA_MAKSIMAL) > 0) {
+                JOptionPane.showMessageDialog(getWindowAktif(),
+                        "Harga jual maksimal Rp 99.999.999 (8 digit).",
+                        "Validasi", JOptionPane.WARNING_MESSAGE);
+                txtHargaJual.requestFocusInWindow();
+                return;
             }
         } catch (NumberFormatException ex) {
             JOptionPane.showMessageDialog(getWindowAktif(),
@@ -1707,7 +1722,8 @@ public class sparepartForm extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void tblSparepartMouseClicked(java.awt.event.MouseEvent evt) {// GEN-FIRST:event_tblSparepartMouseClicked
+    // GEN-FIRST:event_tblSparepartMouseClicked
+    private void tblSparepartMouseClicked(java.awt.event.MouseEvent evt) {
         int baris = tblSparepart.getSelectedRow();
         if (baris == -1)
             return; // tidak ada baris terpilih
@@ -1717,7 +1733,8 @@ public class sparepartForm extends javax.swing.JFrame {
         if (barisData != null) {
             isiFormDariBaris(barisData);
         }
-    }// GEN-LAST:event_tblSparepartMouseClicked
+    }
+    // GEN-LAST:event_tblSparepartMouseClicked
 
     private void btnNavDashboardActionPerformed(java.awt.event.ActionEvent evt) {// GEN-FIRST:event_btnNavDashboardActionPerformed
 

@@ -21,7 +21,7 @@ import model.sparepart;
 public class sparepartForm extends javax.swing.JFrame {
 
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(sparepartForm.class.getName());
-    private static final String PH_CARI_BARANG = "Cari nama atau kode barang...  (Ctrl+F)";
+    private static final String PH_CARI_BARANG = "Cari nama atau kode barang...";
     private static final String SEMUA_KATEGORI = "Semua kategori";
     private static final String SEMUA_STATUS = "Semua status";
     private static final Color COLOR_PLACEHOLDER = new Color(148, 163, 184);
@@ -265,7 +265,7 @@ public class sparepartForm extends javax.swing.JFrame {
             }
             cmbKategori.setModel(model);
         } catch (SQLException e) {
-            JOptionPane.showMessageDialog(this, "Gagal memuat kategori: " + e.getMessage());
+            JOptionPane.showMessageDialog(getWindowAktif(), "Gagal memuat kategori: " + e.getMessage());
         } finally {
             sedangMemuat = false;
         }
@@ -278,8 +278,13 @@ public class sparepartForm extends javax.swing.JFrame {
         } catch (SQLException e) {
             daftarSparepart = Collections.emptyList();
             ((DefaultTableModel) tblSparepart.getModel()).setRowCount(0);
-            JOptionPane.showMessageDialog(this, "Gagal memuat data sparepart: " + e.getMessage());
+            JOptionPane.showMessageDialog(getWindowAktif(), "Gagal memuat data sparepart: " + e.getMessage());
         }
+    }
+
+    private java.awt.Window getWindowAktif() {
+        java.awt.Window w = javax.swing.SwingUtilities.getWindowAncestor(panelKonten);
+        return (w != null && w.isDisplayable()) ? w : null;
     }
 
     private void pasangFilterListener() {

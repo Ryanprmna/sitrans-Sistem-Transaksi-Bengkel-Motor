@@ -32,7 +32,8 @@ public class dashboardForm extends javax.swing.JFrame {
 
         view.admin.navigasiAdmin.pasang(navButtons, btnKeluar);
         util.sidebarHelper.setMenuAktif(btnNavDashboard, navButtons);
-        view.admin.navigasiAdmin.pasangLink(lblLihatStok, view.admin.laporanForm::new);
+        view.admin.navigasiAdmin.pasangLink(lblLihatStok,
+                () -> new view.admin.laporanForm(view.admin.laporanForm.TAB_STOK));
         view.admin.navigasiAdmin.pasangLink(lblLihatTransaksi,
                 () -> new view.admin.laporanForm(view.admin.laporanForm.TAB_NOTA));
         styleDashboardPanels();
@@ -58,7 +59,7 @@ public class dashboardForm extends javax.swing.JFrame {
             lblBadgeStok.setText(daftar.size() + " item");
         } catch (SQLException e) {
             lblBadgeStok.setText("0 item");
-            JOptionPane.showMessageDialog(this, "Gagal memuat data: " + e.getMessage());
+            JOptionPane.showMessageDialog(getWindowAktif(), "Gagal memuat data: " + e.getMessage());
         }
     }
 
@@ -77,7 +78,7 @@ public class dashboardForm extends javax.swing.JFrame {
                 });
             }
         } catch (SQLException e) {
-            JOptionPane.showMessageDialog(this, "Gagal memuat transaksi: " + e.getMessage());
+            JOptionPane.showMessageDialog(getWindowAktif(), "Gagal memuat transaksi: " + e.getMessage());
         }
     }
 
@@ -92,8 +93,13 @@ public class dashboardForm extends javax.swing.JFrame {
             jLabel4.setText("0");
             jLabel11.setText("0");
             jLabel15.setText("0");
-            JOptionPane.showMessageDialog(this, "Gagal memuat ringkasan hari ini: " + e.getMessage());
+            JOptionPane.showMessageDialog(getWindowAktif(), "Gagal memuat ringkasan hari ini: " + e.getMessage());
         }
+    }
+
+    private java.awt.Window getWindowAktif() {
+        java.awt.Window w = javax.swing.SwingUtilities.getWindowAncestor(panelKonten);
+        return (w != null && w.isDisplayable()) ? w : null;
     }
 
     private void styleNavButton(javax.swing.JButton btn) {

@@ -31,6 +31,7 @@ import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.KeyStroke;
 import javax.swing.SwingConstants;
+import javax.swing.SwingUtilities;
 import javax.swing.border.LineBorder;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.JTableHeader;
@@ -48,7 +49,12 @@ public final class notaDialogHelper {
     private static final Color GRID_TABEL = new Color(241, 245, 249);
     private static final Color HEADER_TABEL = new Color(248, 250, 252);
 
-    private notaDialogHelper() { }
+    private notaDialogHelper() {
+    }
+
+    private static Window resolveOwner(Window owner) {
+        return (owner != null && owner.isDisplayable()) ? owner : null;
+    }
 
     /**
      * Memasang listener hover dan klik kolom "Nota" (atau double-click baris)
@@ -74,7 +80,8 @@ public final class notaDialogHelper {
                 if (row >= 0 && (col == colNota || e.getClickCount() == 2)) {
                     Object val = table.getValueAt(row, colNoTransaksi);
                     if (val != null && !val.toString().isBlank()) {
-                        tampilkan(owner, val.toString().trim());
+                        Window aktif = SwingUtilities.getWindowAncestor(table);
+                        tampilkan(aktif != null ? aktif : owner, val.toString().trim());
                     }
                 }
             }
@@ -86,17 +93,18 @@ public final class notaDialogHelper {
         if (noTransaksi == null || noTransaksi.isBlank()) {
             return;
         }
+        Window parent = resolveOwner(owner);
         try {
             transaksiRingkas trx = new transaksiDAO().getByNoTransaksi(noTransaksi);
             if (trx == null) {
-                JOptionPane.showMessageDialog(owner,
+                JOptionPane.showMessageDialog(parent,
                         "Data transaksi " + noTransaksi + " tidak ditemukan.",
                         "Informasi", JOptionPane.INFORMATION_MESSAGE);
                 return;
             }
-            tampilkan(owner, trx);
+            tampilkan(parent, trx);
         } catch (SQLException e) {
-            JOptionPane.showMessageDialog(owner,
+            JOptionPane.showMessageDialog(parent,
                     "Gagal memuat data transaksi: " + e.getMessage(),
                     "Kesalahan", JOptionPane.ERROR_MESSAGE);
         }
@@ -107,10 +115,11 @@ public final class notaDialogHelper {
         if (trx == null) {
             return;
         }
+        Window parent = resolveOwner(owner);
         if (util.session.isKasir()) {
             Integer idKasir = util.session.getIdPenggunaAktif();
             if (idKasir == null || trx.getIdPengguna() != idKasir) {
-                JOptionPane.showMessageDialog(owner,
+                JOptionPane.showMessageDialog(parent,
                         "Anda tidak memiliki akses ke nota transaksi kasir lain.",
                         "Akses Ditolak", JOptionPane.WARNING_MESSAGE);
                 return;
@@ -120,13 +129,13 @@ public final class notaDialogHelper {
         try {
             items = new detailTransaksiDAO().getByNoTransaksi(trx.getNoTransaksi());
         } catch (SQLException e) {
-            JOptionPane.showMessageDialog(owner,
+            JOptionPane.showMessageDialog(parent,
                     "Gagal memuat detail nota: " + e.getMessage(),
                     "Kesalahan", JOptionPane.ERROR_MESSAGE);
             return;
         }
 
-        JDialog dialog = new JDialog(owner, "Nota Transaksi - " + trx.getNoTransaksi(),
+        JDialog dialog = new JDialog(parent, "Nota Transaksi - " + trx.getNoTransaksi(),
                 JDialog.ModalityType.APPLICATION_MODAL);
         dialog.setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
 
@@ -181,7 +190,8 @@ public final class notaDialogHelper {
 
         JPanel footer = new JPanel(new BorderLayout());
         footer.setBackground(Color.WHITE);
-        JLabel lblKet = new JLabel(items.isEmpty() ? "Tidak ada rincian item tercatat." : items.size() + " item tercatat");
+        JLabel lblKet = new JLabel(
+                items.isEmpty() ? "Tidak ada rincian item tercatat." : items.size() + " item tercatat");
         lblKet.setFont(new Font("Segoe UI", Font.PLAIN, 12));
         lblKet.setForeground(TEKS_REDUP);
 
@@ -232,7 +242,7 @@ public final class notaDialogHelper {
                 KeyStroke.getKeyStroke(KeyEvent.VK_ESCAPE, 0),
                 JComponent.WHEN_IN_FOCUSED_WINDOW);
         dialog.setSize(700, 440);
-        dialog.setLocationRelativeTo(owner);
+        dialog.setLocationRelativeTo(parent);
         dialog.setVisible(true);
     }
 

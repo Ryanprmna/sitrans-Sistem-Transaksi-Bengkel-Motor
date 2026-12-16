@@ -45,10 +45,6 @@ public class riwayatForm extends javax.swing.JFrame {
 
         Integer idKasir = util.session.getIdPenggunaAktif();
         if (idKasir == null) {
-            lblNamaKendaraan.setText("Belum ada kendaraan dipilih");
-            lblInfoPemilik.setText("- · Pemilik: - · -");
-            lblBadgeServisTerakhir.setText("Servis terakhir: -");
-            lblJumlahServis.setText("0 kali servis");
             return;
         }
 
@@ -67,37 +63,14 @@ public class riwayatForm extends javax.swing.JFrame {
                     "Nota"
                 });
             }
-
-            if (daftar.isEmpty()) {
-                lblNamaKendaraan.setText(keywordPlat == null || keywordPlat.isEmpty()
-                        ? "Belum ada transaksi"
-                        : "Belum ada riwayat servis untuk kendaraan ini.");
-                lblInfoPemilik.setText("- · Pemilik: - · -");
-                lblBadgeServisTerakhir.setText("Servis terakhir: -");
-                lblJumlahServis.setText("0 kali servis");
-                return;
-            }
-
-            dao.transaksiDAO.RiwayatTransaksi terbaru = daftar.get(0);
-            String terakhirStr = util.tanggalHelper.formatTanggal(terbaru.getTanggal(), "dd MMM yyyy");
-            lblBadgeServisTerakhir.setText("Servis terakhir: " + terakhirStr);
-            lblJumlahServis.setText(daftar.size() + " kali transaksi");
-
-            if (keywordPlat != null && !keywordPlat.isEmpty() && !"-".equals(terbaru.getPlatNomor())) {
-                String tahunStr = terbaru.getTahun() == null ? "-" : String.valueOf(terbaru.getTahun());
-                lblNamaKendaraan.setText(terbaru.getPlatNomor() + " · " + terbaru.getMerek() + " " + terbaru.getTipe());
-                lblInfoPemilik.setText("Tahun " + tahunStr + " · Pemilik: " + terbaru.getNamaPelanggan() + " · " + terbaru.getNoHp());
-            } else {
-                model.pengguna p = util.session.getPengguna();
-                String namaKasir = (p != null && p.getNamaLengkap() != null && !p.getNamaLengkap().isBlank())
-                        ? p.getNamaLengkap()
-                        : "Kasir";
-                lblNamaKendaraan.setText("Riwayat Transaksi Anda");
-                lblInfoPemilik.setText("Kasir: " + namaKasir + " · Hanya menampilkan transaksi Anda");
-            }
         } catch (java.sql.SQLException e) {
-            javax.swing.JOptionPane.showMessageDialog(this, "Gagal memuat riwayat transaksi: " + e.getMessage());
+            javax.swing.JOptionPane.showMessageDialog(getWindowAktif(), "Gagal memuat riwayat transaksi: " + e.getMessage());
         }
+    }
+
+    private java.awt.Window getWindowAktif() {
+        java.awt.Window w = javax.swing.SwingUtilities.getWindowAncestor(panelKonten);
+        return (w != null && w.isDisplayable()) ? w : null;
     }
 
     private void styleNavButton(javax.swing.JButton btn) {
@@ -128,7 +101,36 @@ public class riwayatForm extends javax.swing.JFrame {
         btnCari.setOpaque(true);
         btnCari.setContentAreaFilled(true);
 
-        lblBadgeServisTerakhir.setBorder(javax.swing.BorderFactory.createEmptyBorder(4, 10, 4, 10));
+        panelKendaraanRingkas.setVisible(false);
+        panelMainCard.removeAll();
+        javax.swing.GroupLayout mainCardLayout = new javax.swing.GroupLayout(panelMainCard);
+        panelMainCard.setLayout(mainCardLayout);
+        mainCardLayout.setHorizontalGroup(
+            mainCardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(mainCardLayout.createSequentialGroup()
+                .addGap(18, 18, 18)
+                .addGroup(mainCardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(mainCardLayout.createSequentialGroup()
+                        .addComponent(txtCariPlat, javax.swing.GroupLayout.DEFAULT_SIZE, 816, Short.MAX_VALUE)
+                        .addGap(10, 10, 10)
+                        .addComponent(btnCari, javax.swing.GroupLayout.PREFERRED_SIZE, 76, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(scrollRiwayat, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
+                    .addComponent(lblCatatan, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGap(18, 18, 18))
+        );
+        mainCardLayout.setVerticalGroup(
+            mainCardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(mainCardLayout.createSequentialGroup()
+                .addGap(18, 18, 18)
+                .addGroup(mainCardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(txtCariPlat, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnCari, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(14, 14, 14)
+                .addComponent(scrollRiwayat, javax.swing.GroupLayout.DEFAULT_SIZE, 380, Short.MAX_VALUE)
+                .addGap(12, 12, 12)
+                .addComponent(lblCatatan)
+                .addGap(18, 18, 18))
+        );
 
         attachPlaceholder(txtCariPlat, PH_CARI_PLAT);
         txtCariPlat.setBorder(javax.swing.BorderFactory.createCompoundBorder(

@@ -45,7 +45,7 @@ public class dashboardForm extends javax.swing.JFrame {
             lblBadgeStok.setText(daftar.size() + " item");
         } catch (java.sql.SQLException e) {
             lblBadgeStok.setText("0 item");
-            javax.swing.JOptionPane.showMessageDialog(this, "Gagal memuat stok menipis: " + e.getMessage());
+            javax.swing.JOptionPane.showMessageDialog(getWindowAktif(), "Gagal memuat stok menipis: " + e.getMessage());
         }
     }
 
@@ -61,7 +61,7 @@ public class dashboardForm extends javax.swing.JFrame {
             lblTransaksiValue.setText(String.valueOf(ringkasan.getJumlahTransaksi()));
         } catch (java.sql.SQLException e) {
             lblTransaksiValue.setText("0");
-            javax.swing.JOptionPane.showMessageDialog(this, "Gagal memuat ringkasan transaksi: " + e.getMessage());
+            javax.swing.JOptionPane.showMessageDialog(getWindowAktif(), "Gagal memuat ringkasan transaksi: " + e.getMessage());
         }
     }
 
@@ -85,8 +85,13 @@ public class dashboardForm extends javax.swing.JFrame {
                 });
             }
         } catch (java.sql.SQLException e) {
-            javax.swing.JOptionPane.showMessageDialog(this, "Gagal memuat transaksi kasir: " + e.getMessage());
+            javax.swing.JOptionPane.showMessageDialog(getWindowAktif(), "Gagal memuat transaksi kasir: " + e.getMessage());
         }
+    }
+
+    private java.awt.Window getWindowAktif() {
+        java.awt.Window w = javax.swing.SwingUtilities.getWindowAncestor(panelKonten);
+        return (w != null && w.isDisplayable()) ? w : null;
     }
 
     private void styleNavButton(javax.swing.JButton btn) {
